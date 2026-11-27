@@ -1,0 +1,49 @@
+/* Desktop reference: 1440 × 1024. Image coordinates are proportional to the viewport. */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@300&display=swap');
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #fff; color: #000; }
+body { font-family: 'Merriweather Sans', Arial, sans-serif; font-weight: 300; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid #1767d1; outline-offset: 4px; }
+#stage { position: relative; height: 100vh; height: 100dvh; min-height: 320px; overflow: hidden; }
+.hero-content { position: relative; width: 100%; height: 100%; background: #fff; --u: min(1px, 0.0694444444vw, 0.09765625vh); }
+.bio { position: absolute; left: 1.944444%; top: 2.9296875%; width: 42.5%; margin: 0; font-size: 10px; line-height: normal; letter-spacing: .2px; }
+.artwork-field { position: absolute; inset: 0; pointer-events: none; }
+.artwork { position: absolute; display: block; left: var(--x); top: var(--y); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); pointer-events: auto; }
+.artwork img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.navigation { position: absolute; z-index: 110; top: 3.125%; right: 2.222222%; display: flex; align-items: flex-start; font-size: 10px; line-height: normal; letter-spacing: .2px; }
+.navigation a { display: block; min-height: 29px; cursor: pointer; }
+.navigation a:nth-child(1) { width: 53px; }
+.navigation a:nth-child(2) { width: 39px; }
+.navigation a:nth-child(3) { width: 46px; }
+.navigation a:hover { text-decoration: underline; }
+.keyboard-control { position: absolute; z-index: 120; bottom: 12px; left: 12px; padding: 10px; background: white; border: 1px solid black; transform: translateY(160%); }
+.keyboard-control:focus-visible { transform: none; }
+.magnifier{position:fixed;z-index:100;top:0;left:0;width:252px;height:252px;opacity:0;pointer-events:none;will-change:transform;visibility:hidden}.magnifier.visible{opacity:1;visibility:visible}.magnifier-glass{position:absolute;inset:7px;overflow:hidden;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:white;box-shadow:0 10px 35px rgba(20,19,15,.25),inset 0 0 0 2px rgba(255,255,255,.2)}
+.magnifier-glass::before{position:absolute;z-index:3;inset:2px;border:8px solid transparent;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.82) 2%,rgba(255,255,255,.08) 24%,rgba(89,132,171,.2) 48%,rgba(255,255,255,.5) 72%,rgba(76,58,34,.24) 96%) border-box;box-shadow:inset 0 0 11px rgba(255,255,255,.9),0 0 9px rgba(173,215,238,.35);content:'';pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.magnifier-glass::after{position:absolute;z-index:2;inset:0;border-radius:inherit;background:radial-gradient(circle at center,transparent 43%,rgba(255,255,255,.06) 59%,rgba(164,211,235,.14) 76%,rgba(255,255,255,.36) 89%,rgba(64,53,36,.32) 97%,rgba(18,15,10,.48) 100%);box-shadow:inset 0 0 13px rgba(255,255,255,.9),inset 0 0 25px rgba(178,221,243,.28),inset 0 0 38px rgba(28,23,14,.28);content:'';pointer-events:none}
+.filter-definitions{position:absolute;overflow:hidden;pointer-events:none}.lens-distortion{position:absolute;inset:0;overflow:hidden;border-radius:inherit;filter:url('#fisheye-filter')}.magnifier.no-distortion .lens-distortion{filter:none}.zoom-layer{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}.zoom-layer .hero-content{width:100%;height:100%}.loupe-rim{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}.lens-glint{position:absolute;top:25px;left:37px;width:72px;height:30px;border-top:3px solid rgba(255,255,255,.88);border-radius:50%;filter:drop-shadow(0 0 3px rgba(195,230,248,.8));transform:rotate(-28deg)}
+
+
+@media (hover:hover) and (pointer:fine) { #stage.lens-active .hero-content, #stage.lens-active .hero-content * { cursor: none; } }
+@media (max-width: 760px), (pointer: coarse) {
+  #stage { height: auto; min-height: 100vh; overflow: visible; padding: 24px; }
+  .navigation { position: static; order: -1; font-size: 14px; gap: 20px; padding-bottom: 24px; }
+  .navigation a:nth-child(n) { width: auto; min-height: 44px; display: flex; align-items: center; }
+  #stage { display: flex; flex-direction: column; }
+  .hero-content { height: auto; }
+  .bio { position: static; width: auto; max-width: 48em; font-size: 14px; line-height: 1.5; margin-bottom: 48px; }
+  .artwork-field { position: static; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 40px 20px; align-items: center; justify-items: center; pointer-events: auto; }
+  .artwork { position: static; width: min(100%,calc(var(--w) * 1.8px)); height: auto; aspect-ratio: var(--w) / var(--h); }
+  .magnifier, .keyboard-control { display: none; }
+}
+.draft-page { padding: 32px; font-size: 14px; }
+.draft-page h1 { font-size: 24px; font-weight: 400; }
+.draft-page p { max-width: 48em; line-height: 1.5; }
+.draft-page a { text-decoration: underline; }
+
+/* Safari Canvas optics: same glass, independent pixel renderer. */
+#lens.canvas-optics .lens-distortion {filter:none!important; border-radius:0; overflow:visible;}
+#lens.canvas-optics canvas {display:block;width:100%;height:100%;}
+#lens.canvas-optics .magnifier-glass {isolation:isolate;}
+#lens [hidden] {display:none!important;}

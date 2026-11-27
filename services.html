@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services — Nick Votsis | V04</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@300;400&display=swap');
+.services-page {margin:0;background:white;color:#000;font-family:'Merriweather Sans',Arial,sans-serif;font-weight:300;}
+.services-stage {position:relative;isolation:isolate;min-height:940px;height:100vh;height:100dvh;overflow:hidden;background:#fff;}
+/* Source image is portrait; rotate counterclockwise as in Figma. */
+.services-sketch {position:absolute;z-index:0;left:0;top:-1px;width:100.625%;height:100.09765625%;pointer-events:none;overflow:hidden;}
+.services-sketch img {position:absolute;left:50%;top:50%;width:max(940px,100vh);height:100.625vw;width:var(--sketch-w);height:var(--sketch-h);max-width:none;object-fit:cover;transform:translate(-50%,-50%) rotate(-90deg);filter:blur(12.35px);opacity:.2;}
+.services-stage {--sketch-w:calc(max(940px,100dvh) * 1.0009765625);--sketch-h:100.625vw;}
+.services-title,.services-label,.services-approach-title,.services-copy,.services-list,.services-loop {position:absolute;margin:0;z-index:1;}
+.services-title,.services-label,.services-approach-title {font-family:"Merriweather Sans",Arial,sans-serif;font-size:24px;font-weight:400;line-height:normal;letter-spacing:.48px;}
+.services-copy,.services-list {font-family:"Merriweather Sans",Arial,sans-serif;font-size:19px;font-weight:300;line-height:24px;letter-spacing:.38px;}
+.services-copy p {margin:0;}
+.services-title {left:3.472222%;top:4.296875%;}
+.services-approach-title {left:43.75%;top:16.11328125%;}
+.brand {left:4.583333%;top:14.2578125%;}
+.digital {left:6.458333%;top:36.42578125%;}
+.print {left:9.305556%;top:52.1484375%;}
+.photography {left:14.027778%;top:62.40234375%;}
+.services-list {list-style:none;padding:0;}
+.brand-list {left:13.888889%;top:14.35546875%;width:24.444444%;}
+.brand-list li {padding-left:calc(var(--step,0)*7.6px);}
+.digital-list {left:20.902778%;top:36.9140625%;width:16.25%;}
+.print-list {left:31.458333%;top:52.63671875%;width:16.25%;}
+.print-list li:nth-child(2) {padding-left:7.6px;}
+.photography-list {left:39.722222%;top:62.40234375%;width:16.25%;}
+.approach-1 {left:51.805556%;top:23.6328125%;width:36.458333%;}
+.approach-2 {left:62.5%;top:40.33203125%;width:34.444444%;letter-spacing:-.19px;}
+.approach-3 {left:69.861111%;top:63.4765625%;width:26.875%;}
+    /* Figma Default Loop component: node 564:14. */
+    .services-loop { left:50px; top:calc(87.5% + 22px); width:56px; height:56px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; padding:0; border:0; border-radius:28px; background:rgba(215,219,255,.2); color:#000; font-family:'Merriweather Sans',Arial,sans-serif; font-size:16px; font-weight:400; line-height:normal; letter-spacing:0; text-decoration:none; white-space:nowrap; cursor:pointer; }
+    /* Explicit Figma variant states: Default -> Variant 2 -> Variant 5.
+       CSS glass approximates Figma's proprietary optical effect. */
+    .services-loop {
+      z-index:2;
+      -webkit-backdrop-filter:blur(4px);
+      backdrop-filter:blur(4px);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.38), inset 0 1px 3px rgba(255,255,255,.26);
+      transition:none;
+    }
+    .services-loop[data-variant="2"] {
+      background-color:rgba(146,179,255,.2);
+      -webkit-backdrop-filter:blur(100px);
+      backdrop-filter:blur(100px);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.65), inset 0 1px 5px rgba(255,255,255,.45);
+      transition:none;
+    }
+    .services-loop[data-variant="5"] {
+      background-color:rgba(215,219,255,.2);
+      -webkit-backdrop-filter:blur(0px);
+      backdrop-filter:blur(0px);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.38), inset 0 1px 3px rgba(255,255,255,.26);
+      transition:background-color 300ms ease-out, backdrop-filter 300ms ease-out, -webkit-backdrop-filter 300ms ease-out, box-shadow 300ms ease-out;
+    }
+    .services-loop:focus-visible { outline:2px solid #1767d1; outline-offset:4px; }
+    @media (prefers-reduced-motion:reduce) {
+      .services-loop[data-variant="5"] { transition:none; }
+    }
+
+/* Preserve the authored Figma line endings on desktop. At narrower desktop
+   widths scale type and measures together, rather than reflowing the rag. */
+@media (min-width:961px) {
+  .services-copy {font-size:min(19px,1.319444444vw);line-height:min(24px,1.666666667vw);letter-spacing:.02em;}
+  .approach-1 {width:min(525px,36.458333vw);}
+  .approach-2 {width:min(496px,34.444444vw);letter-spacing:-.01em;}
+  .approach-3 {width:min(387px,26.875vw);}
+  .services-copy .figma-line {display:block;white-space:nowrap;}
+}
+@media (min-width:961px) and (max-width:1350px) {
+.services-list {font-size:17px;line-height:22px;}
+.services-title,.services-label,.services-approach-title {font-size:22px;}
+}
+@media (max-width:960px) {
+.services-stage {height:auto;min-height:100dvh;padding:28px 24px 32px;display:flex;flex-direction:column;gap:18px;--sketch-w:100vw;--sketch-h:1600px;}
+.services-sketch {width:100%;height:100%;}
+.services-sketch img {width:100%;height:100%;object-fit:cover;transform:translate(-50%,-50%);}
+.services-title,.services-label,.services-approach-title,.services-copy,.services-list,.services-loop {position:relative;left:auto;top:auto;width:auto;}
+.services-copy,.services-list {font-size:16px;line-height:1.5;}
+.services-label {margin-top:12px;}
+.services-list {margin-left:16px;}
+.services-approach-title {margin-top:28px;}
+.approach-2 {margin-left:12px;}
+.approach-3 {margin-left:24px;}
+.services-loop {align-self:flex-start;width:56px;height:56px;flex-shrink:0;margin-top:12px;}
+}
+</style>
+</head>
+<body class="services-page">
+<main class="services-stage" data-node-id="86:851">
+<div class="services-sketch" aria-hidden="true" data-node-id="120:6"><img src="images/SKETCHES%20MADE%20IN%20EWAN%20CLAYTONS%20WORKSHOP_Page_02.jpg" alt="" onerror="this.hidden=true;console.warn('Services sketch not found. Check the live website images folder:',this.src)"></div>
+<h1 class="services-title" data-node-id="86:880">Services</h1>
+<h2 class="services-label brand" data-node-id="104:919">Brand</h2>
+<ul class="services-list brand-list" data-node-id="104:923">
+<li style="--step:0">Art direction</li>
+<li style="--step:1">Brand guidelines</li>
+<li style="--step:2">Campaign</li>
+<li style="--step:3">Creative direction</li>
+<li style="--step:4">Design systems</li>
+<li style="--step:5">Packaging</li>
+<li style="--step:6">Visual identity</li>
+</ul>
+<h2 class="services-label digital" data-node-id="104:920">Digital</h2>
+<p class="services-list digital-list" data-node-id="109:924">Website Design (UI)</p>
+<h2 class="services-label print" data-node-id="104:921">Print</h2>
+<ul class="services-list print-list" data-node-id="109:925"><li>Editorial</li><li>Publications</li></ul>
+<h2 class="services-label photography" data-node-id="122:121">Photography</h2>
+<p class="services-list photography-list" data-node-id="122:122">Shooting<br>&amp; Art Direction</p>
+<h2 class="services-approach-title" data-node-id="86:882">Approach</h2>
+<p class="services-copy approach-1" data-node-id="86:883"><span class="figma-line">Every project begins by looking closely at its particular</span> <span class="figma-line">conditions, its audience, language, purpose, references</span> <span class="figma-line">and cultural setting; looking for the characteristics that</span> <span class="figma-line">can give the work its own visual logic.</span></p>
+<div class="services-copy approach-2" data-node-id="122:44"><span class="figma-line">Research is translated into systems through typography,</span> <span class="figma-line">hierarchy, image, composition and material;</span> <span class="figma-line">these systems should remain coherent while adapting</span> <span class="figma-line">across different formats, scales and applications.</span></div>
+<div class="services-copy approach-3" data-node-id="122:79"><span class="figma-line">Ideas are tested through making,</span> <span class="figma-line">refinement and application.</span> <span class="figma-line">From screen to print, analogue to digital,</span> <span class="figma-line">each decision is developed with attention</span> <span class="figma-line">to function, character and the way</span> <span class="figma-line">the work is ultimately experienced.</span></div>
+<a class="services-loop" data-variant="default" href="index.html" aria-label="Loop — return to landing page">Loop</a>
+</main>
+  <script>
+    // Reproduce the actual Figma interaction graph, including Variant 5.
+    const loop = document.querySelector('.services-loop');
+    function returnToRest() {
+      if (loop.dataset.variant === '2') loop.dataset.variant = '5';
+    }
+    loop.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') loop.dataset.variant = '2';
+    });
+    loop.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'touch') returnToRest();
+    });
+    loop.addEventListener('pointercancel', returnToRest);
+    window.addEventListener('blur', returnToRest);
+    // Native anchor navigation works with mouse, touch and keyboard.
+  </script>
+</body>
+</html>

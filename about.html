@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Nick Votsis</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@300;400&display=swap');
+    /* About page only. Updated Figma frame 25:7, 1440 × 1024 reference. */
+    .about-page { margin:0; background:#fff; color:#000; font-family:"Merriweather Sans",Arial,sans-serif; font-weight:300; }
+    .about-stage { position:relative; isolation:isolate; min-height:940px; height:100vh; height:100dvh; overflow:hidden; background:#fff; }
+    .about-portrait { position:absolute; z-index:-1; left:-1.0416667%; top:-18.26171875%; width:102.7777778%; height:192.578125%; filter:blur(12.35px); overflow:hidden; pointer-events:none; }
+    .about-portrait::before { content:""; position:absolute; inset:-.02% auto auto 0; width:100%; height:100%; background:url('images/about-portrait.jpg') center top / cover no-repeat; opacity:.2; }
+    .about-heading,.about-copy,.about-inquiry,.about-contacts,.about-loop { position:absolute; margin:0; }
+    .about-heading,.about-inquiry { font-size:24px; font-weight:400; line-height:1.2; letter-spacing:.48px; }
+    .about-heading { left:3.3333333%; top:4.296875%; }
+    .about-copy,.about-contacts { font-size:19px; font-weight:300; line-height:24px; letter-spacing:.38px; }
+    .about-copy { width:42.5%; overflow-wrap:break-word; }
+    .about-copy p { margin:0; }
+    .about-copy-1 { left:4.375%; top:8.7890625%; }
+    .about-copy-2 { left:6.4583333%; top:23.2421875%; }
+    .about-copy-3 { left:9.3055556%; top:43.26171875%; }
+    .about-copy-4 { left:13.75%; top:58.69140625%; }
+    .about-inquiry { left:61.6666667%; top:69.53125%; width:210px; }
+    /* Figma contact component 723:43; each link has its own three-state cycle. */
+    .about-contacts { list-style:none; padding:0; left:67.1527778%; top:73.92578125%; width:18.1944444%; }
+    .about-contacts li { min-height:27px; line-height:24px; }
+    .about-contacts li:nth-child(2) { padding-left:8px; }
+    .about-contacts li:nth-child(3) { padding-left:16px; }
+    .about-contacts li:nth-child(4) { padding-left:23px; }
+    .about-contacts a { display:inline-block; color:#245bff; font:inherit; letter-spacing:inherit; text-decoration:none; animation:contact-colour 1800ms ease-in-out 1ms infinite alternate; }
+    @keyframes contact-colour { from { color:#245bff; } to { color:#e8dcff; } }
+    /* Paused variant is a fixed colour, not a freeze of the current animation frame.
+       Removing the animation on entry restarts at Default on exit, as in Figma. */
+    .about-contacts a:hover, .about-contacts a:focus-visible { animation:none; color:#92b3ff; text-decoration:none; }
+    .about-contacts a:focus-visible { outline:2px solid #1767d1; outline-offset:3px; }
+    @media (prefers-reduced-motion:reduce) {
+      .about-contacts a { animation:none; color:#245bff; }
+      .about-contacts a:hover, .about-contacts a:focus-visible { color:#245bff; text-decoration:underline; }
+    }
+    /* Figma Default Loop component: node 564:14. */
+    .about-loop { left:49px; top:calc(87.5% + 23px); width:56px; height:56px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; padding:0; border:0; border-radius:28px; background:rgba(215,219,255,.2); color:#000; font-family:'Merriweather Sans',Arial,sans-serif; font-size:16px; font-weight:400; line-height:normal; letter-spacing:0; text-decoration:none; white-space:nowrap; cursor:pointer; }
+    /* Explicit Figma variant states: Default -> Variant 2 -> Variant 5.
+       CSS glass approximates Figma's proprietary optical effect. */
+    .about-loop {
+      z-index:2;
+      -webkit-backdrop-filter:blur(4px);
+      backdrop-filter:blur(4px);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.38), inset 0 1px 3px rgba(255,255,255,.26);
+      transition:none;
+    }
+    .about-loop[data-variant="2"] {
+      background-color:rgba(146,179,255,.2);
+      -webkit-backdrop-filter:blur(100px);
+      backdrop-filter:blur(100px);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.65), inset 0 1px 5px rgba(255,255,255,.45);
+      transition:none;
+    }
+    .about-loop[data-variant="5"] {
+      background-color:rgba(215,219,255,.2);
+      -webkit-backdrop-filter:blur(0px);
+      backdrop-filter:blur(0px);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.38), inset 0 1px 3px rgba(255,255,255,.26);
+      transition:background-color 300ms ease-out, backdrop-filter 300ms ease-out, -webkit-backdrop-filter 300ms ease-out, box-shadow 300ms ease-out;
+    }
+    .about-loop:focus-visible { outline:2px solid #1767d1; outline-offset:4px; }
+    @media (prefers-reduced-motion:reduce) {
+      .about-loop[data-variant="5"] { transition:none; }
+    }
+    @media (max-width:1350px) and (min-width:961px) {
+      .about-stage { min-height:940px; }
+      .about-copy { width:45%; font-size:17px; line-height:22px; }
+      .about-inquiry { left:61.6666667%; font-size:22px; width:30%; }
+      .about-contacts { left:67.1527778%; font-size:17px; width:24%; }
+    }
+    @media (max-width:960px) {
+      .about-stage { height:auto; min-height:100vh; min-height:100dvh; padding:24px 24px 32px; overflow:hidden; display:flex; flex-direction:column; gap:32px; }
+      .about-portrait { left:0; top:0; width:100%; height:100%; }
+      .about-portrait::before { width:100%; height:100%; background-size:cover; background-position:25% center; }
+      .about-heading,.about-copy,.about-inquiry,.about-contacts,.about-loop { position:relative; top:auto; left:auto; bottom:auto; width:auto; }
+      .about-copy,.about-contacts { font-size:16px; line-height:1.55; }
+      .about-copy-2 { margin-left:8px; }
+      .about-copy-3 { margin-left:16px; }
+      .about-copy-4 { margin-left:24px; }
+      .about-inquiry { margin-top:16px; }
+      .about-contacts { margin-left:16px; margin-top:-16px; }
+      .about-loop { position:relative; align-self:flex-start; margin-top:8px; width:56px; height:56px; flex-shrink:0; }
+    }
+  </style>
+</head>
+<body class="about-page">
+  <main class="about-stage" data-node-id="25:7">
+    <div class="about-portrait" aria-hidden="true" data-node-id="25:8"></div>
+    <h1 class="about-heading" data-node-id="82:759">Bio</h1>
+    <div class="about-copy about-copy-1" data-node-id="69:8"><p>Nick Votsis holds an MA in Communication Design</p><p>from the University of Reading, where he specialised</p><p>in typography and type design, following undergraduate studies in graphic design at the University of West Attica in Greece.</p></div>
+    <div class="about-copy about-copy-2" data-node-id="73:406"><p>His practice is rooted in a close attention to typography, structure, composition and image, and develops through the specific conditions of each project, its context, language, material</p><p>and audience. Working across design and image-making,</p><p>he approaches each commission as a distinct visual system rather than through a fixed stylistic language.</p></div>
+    <div class="about-copy about-copy-3" data-node-id="73:408"><p>Alongside his design practice, he maintains an independent artistic practice spanning photography, collage and printmaking. This parallel investigation into material, image and process often informs his approach to communication design, particularly</p><p>in the relationship between analogue and digital form.</p></div>
+    <p class="about-copy about-copy-4" data-node-id="73:410">His work has been presented through exhibitions and independent projects in Greece, England and Germany.</p>
+    <h2 class="about-inquiry" data-node-id="73:749">Get in touch</h2>
+    <ul class="about-contacts" data-node-id="723:43">
+      <li><a href="mailto:nikos.votshs@gmail.com">Email</a></li>
+      <li><a href="https://www.instagram.com/votsissnikoss/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/in/nick-votsis-8669a01b7/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://wa.me/306982968042" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+    </ul>
+    <a class="about-loop" data-variant="default" data-node-id="695:1432" href="index.html" aria-label="Loop — return to landing page">Loop</a>
+  </main>
+  <script>
+    // Reproduce the actual Figma interaction graph, including Variant 5.
+    const loop = document.querySelector('.about-loop');
+    function returnToRest() {
+      if (loop.dataset.variant === '2') loop.dataset.variant = '5';
+    }
+    loop.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') loop.dataset.variant = '2';
+    });
+    loop.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'touch') returnToRest();
+    });
+    loop.addEventListener('pointercancel', returnToRest);
+    window.addEventListener('blur', returnToRest);
+    // Native anchor navigation works with mouse, touch and keyboard.
+  </script>
+</body>
+</html>

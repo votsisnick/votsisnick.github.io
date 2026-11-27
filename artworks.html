@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Artworks — Nick Votsis | V05</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@300;400;700;800&display=swap');
+*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#000}body{font-family:'Merriweather Sans',Arial,sans-serif;font-weight:300}h1,h2,h3,p,figure{margin:0} .artworks-shell{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:white}.artworks-stage{position:relative;isolation:isolate;width:1440px;height:1024px;transform:scale(var(--scale,1));transform-origin:top left;background:white;overflow:hidden}
+.artworks-background{position:absolute;left:-10px;top:0;width:calc(100% + 9px);height:100%;object-fit:cover;opacity:.2;filter:blur(12.35px);pointer-events:none;z-index:0}
+.artworks-gallery{position:absolute;left:29px;top:28px;width:calc(100% - 582px);height:960px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;z-index:1;touch-action:pan-x pan-y}.artworks-gallery::-webkit-scrollbar{display:none}.artworks-gallery:focus-visible{outline:2px solid #1767d1;outline-offset:-2px}.track-extent{position:relative;width:7213px;height:960px;overflow:hidden}.artworks-track{position:relative;width:7213px;height:960px}.collection-title{position:absolute;top:0;font-size:24px;line-height:30px;letter-spacing:.48px;font-weight:700;white-space:nowrap}.charcoal-title{left:1px}.collage-title{left:4234px}
+/* Headings remain on the artwork track; only their horizontal position is compensated. */
+.collection-title{z-index:1;width:max-content;pointer-events:none;will-change:transform}
+.art-slot{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:calc(var(--w)*1px);height:calc(var(--h)*1px);overflow:hidden}.art-slot img{position:absolute;left:var(--ix,0%);top:var(--iy,0%);width:var(--iw,100%);height:var(--ih,100%);object-fit:cover;object-position:var(--position,center);transform:var(--flip,none);display:block}.art-slot.custom-crop img{object-fit:fill}.art-slot img:not([src]),.art-slot img[data-missing]{visibility:hidden}.asset-label{display:none}.art-slot.missing{background:rgba(220,220,220,.15);outline:1px dashed #ccc;outline-offset:-1px}.art-slot.missing .asset-label{display:block;position:absolute;top:12px;left:12px;right:12px;font:12px Arial,sans-serif;color:#777;overflow-wrap:anywhere}
+/* Exact vector export is optional during development. The CSS fade is a temporary approximation. */
+.timeline-fade{position:absolute;z-index:2;right:-74px;top:0;width:708px;height:100%;pointer-events:none;background:linear-gradient(to right,rgba(255,255,255,.5),#fff 6.730769%);filter:blur(15px)}.timeline-fade.has-svg{background:none;filter:none}.timeline-fade img{position:absolute;left:-4.24%;top:-2.93%;width:108.48%;height:105.86%;max-width:none;display:block}.timeline-fade img:not([src]),.timeline-fade img[data-missing]{display:none}
+.timeline{position:absolute;z-index:3;right:49px;top:26px;width:454px;height:959px;pointer-events:auto}.timeline h2{font-size:24px;font-weight:700;line-height:30px;letter-spacing:.48px;margin-bottom:22px}.timeline-section h3{font-size:19px;font-weight:800;line-height:24px;letter-spacing:.38px;margin:0}.timeline-section+.timeline-section{margin-top:2px}.timeline-section:nth-of-type(2) h3{line-height:33px}.timeline-section .event:first-of-type{margin-top:5px}.event{display:grid;grid-template-columns:72px minmax(0,1fr);margin-left:27px;font-size:19px;line-height:24px;font-weight:300;letter-spacing:.38px}.description .figma-line{display:block;white-space:nowrap}.description small{font-size:14px;letter-spacing:.28px}.description .note-indent{padding-left:36px;display:block;line-height:17px}.description .figma-line:has(.note-indent){line-height:17px}.timeline-section:first-of-type .event:first-of-type .figma-line:first-child{line-height:33px}.timeline-section:first-of-type .event:first-of-type .figma-line:nth-child(2){line-height:19px}
+    /* Figma Default Loop component: node 564:14. */
+    .artworks-loop { left:38px; bottom:24px; position:absolute; width:56px; height:56px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; padding:0; border:0; border-radius:28px; background:rgba(215,219,255,.2); color:#000; font-family:'Merriweather Sans',Arial,sans-serif; font-size:16px; font-weight:400; line-height:normal; letter-spacing:0; text-decoration:none; white-space:nowrap; cursor:pointer; }
+    /* Explicit Figma variant states: Default -> Variant 2 -> Variant 5.
+       CSS glass approximates Figma's proprietary optical effect. */
+    .artworks-loop {
+      z-index:2;
+      -webkit-backdrop-filter:blur(4px);
+      backdrop-filter:blur(4px);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.38), inset 0 1px 3px rgba(255,255,255,.26);
+      transition:none;
+    }
+    .artworks-loop[data-variant="2"] {
+      background-color:rgba(146,179,255,.2);
+      -webkit-backdrop-filter:blur(100px);
+      backdrop-filter:blur(100px);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.65), inset 0 1px 5px rgba(255,255,255,.45);
+      transition:none;
+    }
+    .artworks-loop[data-variant="5"] {
+      background-color:rgba(215,219,255,.2);
+      -webkit-backdrop-filter:blur(0px);
+      backdrop-filter:blur(0px);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.38), inset 0 1px 3px rgba(255,255,255,.26);
+      transition:background-color 300ms ease-out, backdrop-filter 300ms ease-out, -webkit-backdrop-filter 300ms ease-out, box-shadow 300ms ease-out;
+    }
+    .artworks-loop:focus-visible { outline:2px solid #1767d1; outline-offset:4px; }
+    @media (prefers-reduced-motion:reduce) {
+      .artworks-loop[data-variant="5"] { transition:none; }
+    }
+
+
+.artworks-loop{z-index:4}.artworks-background[data-missing]{display:none}
+@media(max-width:760px){.artworks-shell{height:auto;overflow:visible;min-height:100dvh}.artworks-stage{width:100%!important;height:auto!important;transform:none!important;overflow:hidden;padding:24px;display:flex;flex-direction:column;gap:28px}.artworks-background{width:100%;left:0;height:100%;object-fit:cover}.artworks-gallery{position:relative;left:auto;top:auto;width:100%;height:490px;flex:none}.artworks-track{transform:scale(.5);transform-origin:top left;height:960px;width:7213px}.artworks-gallery{--mobile-track-width:3607px}.artworks-track{position:absolute}.track-extent{width:3606.5px;height:480px;overflow:hidden}.timeline-fade{display:none}.timeline{position:relative;right:auto;top:auto;width:100%;height:auto}.timeline h2{margin-bottom:18px;font-size:24px}.timeline-section h3{font-size:17px}.event{margin-left:0;grid-template-columns:52px minmax(0,1fr);font-size:16px;line-height:22px;letter-spacing:.02em;margin-bottom:5px}.description .figma-line{display:inline;white-space:normal}.description .note-indent{display:inline;padding-left:0}.artworks-loop{position:relative;left:auto;bottom:auto;align-self:flex-start}.timeline-section:first-of-type .event:first-of-type .figma-line:nth-child(n){line-height:inherit}}
+
+
+/* V05: a native, bounded sticky band per collection. No scroll-event compensation. */
+.artworks-gallery{--track-unit:1px}
+.artworks-gallery .track-extent,.artworks-gallery .artworks-track{width:calc(7213 * var(--track-unit));height:calc(960 * var(--track-unit));overflow:visible;transform:none;position:relative}
+.artworks-gallery .art-slot{left:calc(var(--x) * var(--track-unit));top:calc(var(--y) * var(--track-unit));width:calc(var(--w) * var(--track-unit));height:calc(var(--h) * var(--track-unit))}
+.collection-band{position:absolute;top:0;height:calc(30 * var(--track-unit));z-index:2;pointer-events:none}
+.charcoal-band{left:calc(1 * var(--track-unit));width:calc(4221 * var(--track-unit))}
+.collage-band{left:calc(4234 * var(--track-unit));width:calc(2979 * var(--track-unit))}
+.artworks-gallery .collection-title{position:sticky;left:var(--track-unit);top:0;width:max-content;margin:0;transform:none;will-change:auto;font-size:calc(24 * var(--track-unit));line-height:calc(30 * var(--track-unit));letter-spacing:calc(.48 * var(--track-unit))}
+@media(max-width:760px){.artworks-gallery{--track-unit:.5px}}
+/* V05: explicit baseline schedule, rather than accumulating per-row line boxes and margins.
+   Coordinates follow the Figma 454 x 959 timeline screenshot. The invisible baseline probe
+   compensates for the actual font's ascent/descent in each browser. */
+@media(min-width:761px){
+ .timeline{--baseline-19:19px;--baseline-14:14px;--baseline-800:19px}
+ .timeline-section,.timeline-section + .timeline-section,.timeline-section .event,.timeline-section .event:first-of-type,.timeline .description{display:contents;margin:0;padding:0}
+ .timeline .timeline-section h3{position:absolute;left:0;top:calc(var(--baseline) - var(--baseline-800));line-height:24px;margin:0;white-space:nowrap}
+ .timeline .event .year,.timeline .description .figma-line{position:absolute;top:calc(var(--baseline) - var(--baseline-19));display:block;line-height:24px!important;white-space:nowrap;margin:0;padding:0}
+ .timeline .event .year{left:27px}
+ .timeline .description .figma-line{left:99px}
+ .timeline .description .quote-line{left:92px}
+ .timeline .description .note-line{left:135px;top:calc(var(--baseline) - var(--baseline-14));font-size:14px;line-height:18px!important;letter-spacing:.28px}
+ .timeline .description .note-line .note-indent{display:inline;padding:0;line-height:inherit;font-size:inherit;letter-spacing:inherit}
+ .timeline .description small{vertical-align:baseline;line-height:inherit}
+}
+</style></head><body><main class="artworks-shell"><div class="artworks-stage" data-node-id="90:884">
+
+<section class="artworks-gallery" aria-label="Artworks — horizontally scrollable gallery" tabindex="0" data-node-id="162:415"><div class="track-extent"><div class="artworks-track" data-node-id="676:9"><div class="collection-band charcoal-band"><h1 class="collection-title charcoal-title">Charcoal</h1></div><div class="collection-band collage-band"><h2 class="collection-title collage-title">Collages</h2></div>
+<figure class="art-slot" style="--x:3;--y:48;--w:327;--h:462.415;--flip:scaleX(-1);"><img data-asset="JPEG image-806E7239F608-8" data-source-file="JPEG image-806E7239F608-8.jpg" alt="JPEG image-806E7239F608-8" decoding="async"><span class="asset-label" aria-hidden="true">JPEG image-806E7239F608-8</span></figure>
+<figure class="art-slot" style="--x:400;--y:48;--w:327;--h:462.415;--flip:scaleX(-1);"><img data-asset="JPEG image-806E7239F608-7" data-source-file="JPEG image-806E7239F608-7.jpg" alt="JPEG image-806E7239F608-7" decoding="async"><span class="asset-label" aria-hidden="true">JPEG image-806E7239F608-7</span></figure>
+<figure class="art-slot" style="--x:797;--y:48;--w:327;--h:462.415;--flip:scaleX(-1);"><img data-asset="JPEG image-806E7239F608-3" data-source-file="JPEG image-806E7239F608-3.jpg" alt="JPEG image-806E7239F608-3" decoding="async"><span class="asset-label" aria-hidden="true">JPEG image-806E7239F608-3</span></figure>
+<figure class="art-slot" style="--x:1194;--y:48;--w:327;--h:462.415;--flip:scaleX(-1);"><img data-asset="JPEG image-806E7239F608-1" data-source-file="JPEG image-806E7239F608-1.jpg" alt="JPEG image-806E7239F608-1" decoding="async"><span class="asset-label" aria-hidden="true">JPEG image-806E7239F608-1</span></figure>
+<figure class="art-slot" style="--x:1591;--y:48;--w:327;--h:462.415;--flip:scaleY(-1);"><img data-asset="JPEG image-806E7239F608-6" data-source-file="JPEG image-806E7239F608-6.jpg" alt="JPEG image-806E7239F608-6" decoding="async"><span class="asset-label" aria-hidden="true">JPEG image-806E7239F608-6</span></figure>
+<figure class="art-slot" style="--x:1988;--y:48;--w:327;--h:462.415;--flip:scaleX(-1);"><img data-asset="JPEG image-806E7239F608-4" data-source-file="JPEG image-806E7239F608-4.jpg" alt="JPEG image-806E7239F608-4" decoding="async"><span class="asset-label" aria-hidden="true">JPEG image-806E7239F608-4</span></figure>
+<figure class="art-slot" style="--x:2385;--y:48;--w:327;--h:468;--flip:scaleX(-1);"><img data-asset="JPEG image-806E7239F608-2" data-source-file="JPEG image-806E7239F608-2.jpg" alt="JPEG image-806E7239F608-2" decoding="async"><span class="asset-label" aria-hidden="true">JPEG image-806E7239F608-2</span></figure>
+<figure class="art-slot" style="--x:2782;--y:48;--w:724;--h:375;"><img data-asset="Layer 0" data-source-file="Layer 0.png" alt="Layer 0" decoding="async"><span class="asset-label" aria-hidden="true">Layer 0</span></figure>
+<figure class="art-slot" style="--x:3576;--y:48;--w:593;--h:375;--position:center bottom;"><img data-asset="223A5024" data-source-file="223A5024.png" alt="223A5024" decoding="async"><span class="asset-label" aria-hidden="true">223A5024</span></figure>
+<figure class="art-slot" style="--x:2831;--y:510;--w:589;--h:393;"><img data-asset="223A5022" data-source-file="223A5022.png" alt="223A5022" decoding="async"><span class="asset-label" aria-hidden="true">223A5022</span></figure>
+<figure class="art-slot" style="--x:3528;--y:510;--w:586;--h:391;"><img data-asset="223A5023" data-source-file="223A5023.png" alt="223A5023" decoding="async"><span class="asset-label" aria-hidden="true">223A5023</span></figure>
+<figure class="art-slot" style="--x:4235;--y:51;--w:182;--h:224;--position:center bottom;"><img data-asset="DSC00745" data-source-file="DSC00745.png" alt="DSC00745" decoding="async"><span class="asset-label" aria-hidden="true">DSC00745</span></figure>
+<figure class="art-slot" style="--x:4487;--y:51;--w:185;--h:224;--position:center bottom;"><img data-asset="DSC00749" data-source-file="DSC00749.png" alt="DSC00749" decoding="async"><span class="asset-label" aria-hidden="true">DSC00749</span></figure>
+<figure class="art-slot custom-crop" style="--x:4742;--y:51;--w:325;--h:465;--position:center bottom;--ix:-2.15%;--iy:-1.34%;--iw:103.69%;--ih:102.9%;"><img data-asset="DSC00761" data-source-file="DSC00761.png" alt="DSC00761" decoding="async"><span class="asset-label" aria-hidden="true">DSC00761</span></figure>
+<figure class="art-slot custom-crop" style="--x:5137;--y:51;--w:325;--h:466;--position:center bottom;--ix:-1.54%;--iy:-2.84%;--iw:103.08%;--ih:105.26%;"><img data-asset="DSC00763" data-source-file="DSC00763.png" alt="DSC00763" decoding="async"><span class="asset-label" aria-hidden="true">DSC00763</span></figure>
+<figure class="art-slot" style="--x:5532;--y:51;--w:334;--h:466;--position:center bottom;"><img data-asset="DSC00765" data-source-file="DSC00765.png" alt="DSC00765" decoding="async"><span class="asset-label" aria-hidden="true">DSC00765</span></figure>
+<figure class="art-slot" style="--x:5936;--y:51;--w:326;--h:462;--position:center bottom;"><img data-asset="DSC00768" data-source-file="DSC00768.png" alt="DSC00768" decoding="async"><span class="asset-label" aria-hidden="true">DSC00768</span></figure>
+<figure class="art-slot" style="--x:6332;--y:51;--w:345;--h:832;--position:center bottom;"><img data-asset="DSC00756" data-source-file="DSC00756.png" alt="DSC00756" decoding="async"><span class="asset-label" aria-hidden="true">DSC00756</span></figure>
+<figure class="art-slot" style="--x:6747;--y:51;--w:466;--h:834;--position:center bottom;"><img data-asset="DSC00752" data-source-file="DSC00752.png" alt="DSC00752" decoding="async"><span class="asset-label" aria-hidden="true">DSC00752</span></figure>
+</div></div></section><div class="timeline-fade" aria-hidden="true"><img data-asset="artworks-timeline-fade" data-svg-only="true" alt=""></div>
+<aside class="timeline" data-node-id="157:402"><h2>Timeline</h2><section class="timeline-section"><h3 style="--baseline:71px">Selected Solo Exhibitions</h3><div class="event"><span class="year" style="--baseline:104px">2026</span><p class="description"><span class="figma-line quote-line" style="--baseline:104px">“A study on decision-making”, 1982</span> <span class="figma-line" style="--baseline:128px">Artspace, Athens, Greece</span> </p></div><div class="event"><span class="year" style="--baseline:154px">2025</span><p class="description"><span class="figma-line" style="--baseline:154px">The Broken Ones, Exostis Gallery,</span> <span class="figma-line" style="--baseline:178px">Athens,Greece</span> </p></div><div class="event"><span class="year" style="--baseline:204px">2024</span><p class="description"><span class="figma-line" style="--baseline:204px">Things That Grandma Left Behind,</span> <span class="figma-line" style="--baseline:228px">Department of Communication and</span> <span class="figma-line" style="--baseline:252px">Graphic Design, University of Reading,</span> <span class="figma-line" style="--baseline:276px">UK <small>(benefit exhibition supporting</small></span> <span class="figma-line note-line" style="--baseline:294px"><small class="note-indent">the Michael Twyman Foundation)</small></span> </p></div><div class="event"><span class="year" style="--baseline:320px">2024</span><p class="description"><span class="figma-line" style="--baseline:320px">Roots, Marika Hybrid Space,</span> <span class="figma-line" style="--baseline:344px">Athens, Greece</span> </p></div></section><section class="timeline-section"><h3 style="--baseline:377px">Selected Group Exhibitions</h3><div class="event"><span class="year" style="--baseline:410px">2026</span><p class="description"><span class="figma-line quote-line" style="--baseline:410px">“Accessibility”, Municipal Market</span> <span class="figma-line" style="--baseline:434px">Kypseli, Gallery F, Athens Greece an</span> <span class="figma-line" style="--baseline:458px">initiative collaboration with</span> <span class="figma-line" style="--baseline:482px">Brainshot N.G.O</span> </p></div><div class="event"><span class="year" style="--baseline:508px">2026</span><p class="description"><span class="figma-line quote-line" style="--baseline:508px">“Studies in Excess”, Scamp,</span> <span class="figma-line" style="--baseline:532px">Athens, Greece</span> </p></div><div class="event"><span class="year" style="--baseline:558px">2025</span><p class="description"><span class="figma-line" style="--baseline:558px">Neighborhood &amp; Valvoline, Hope So</span> <span class="figma-line" style="--baseline:582px">Space, Athens, Greece</span> </p></div><div class="event"><span class="year" style="--baseline:608px">2025</span><p class="description"><span class="figma-line" style="--baseline:608px">A Deep Listening Experience,</span> <span class="figma-line" style="--baseline:632px">Kunstraum Kreuzberg / Bethanien,</span> <span class="figma-line" style="--baseline:656px">Berlin, Germany</span> </p></div><div class="event"><span class="year" style="--baseline:682px">2024</span><p class="description"><span class="figma-line" style="--baseline:682px">XBition, Gelegenheiten Berlin</span> <span class="figma-line" style="--baseline:706px">Independent culture space</span> <span class="figma-line" style="--baseline:730px">Berlin, Germany</span> </p></div></section><section class="timeline-section"><h3 style="--baseline:755px">Commissions</h3><div class="event"><span class="year" style="--baseline:788px">2026</span><p class="description"><span class="figma-line" style="--baseline:788px">Commissioned site-specific</span> <span class="figma-line" style="--baseline:812px">installations across multiple</span> <span class="figma-line" style="--baseline:836px">COCO-MAT hotels &amp; stores,</span> <span class="figma-line" style="--baseline:860px">Athens,Greece</span> </p></div></section></aside><a class="artworks-loop" data-variant="default" href="index.html" aria-label="Loop — return to landing page">Loop</a></div></main>
+<script>
+const shell=document.querySelector('.artworks-shell'),stage=document.querySelector('.artworks-stage'),gallery=document.querySelector('.artworks-gallery');
+function layout(){if(innerWidth<=760){stage.style.width='';stage.style.height='';stage.style.setProperty('--scale',1);return;}const s=Math.min(1,shell.clientWidth/1440,shell.clientHeight/1024);stage.style.setProperty('--scale',s);stage.style.width=shell.clientWidth/s+'px';stage.style.height=shell.clientHeight/s+'px';}
+layout();window.addEventListener('resize',layout);
+function syncTimelineBaselines(){
+  if(innerWidth<=760)return;
+  const timeline=document.querySelector('.timeline');
+  const scale=stage.getBoundingClientRect().width/stage.offsetWidth;
+  if(!scale)return;
+  for(const [name,size,weight,leading] of [['19',19,300,24],['14',14,300,18],['800',19,800,24]]){
+    const probe=document.createElement('span');
+    probe.style.cssText=`position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;display:block;font-family:inherit;font-size:${size}px;font-weight:${weight};line-height:${leading}px;letter-spacing:0;`;
+    probe.append('Hg');const marker=document.createElement('span');marker.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline;';probe.append(marker);timeline.append(probe);
+    const offset=(marker.getBoundingClientRect().top-probe.getBoundingClientRect().top)/scale;
+    timeline.style.setProperty('--baseline-'+name,offset+'px');probe.remove();
+  }
+}
+syncTimelineBaselines();
+window.addEventListener('resize',syncTimelineBaselines);
+if(document.fonts){document.fonts.ready.then(syncTimelineBaselines);document.fonts.addEventListener('loadingdone',syncTimelineBaselines);}
+
+// Native horizontal trackpad gestures remain native; vertical mouse wheel also pans the gallery.
+gallery.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>=Math.abs(e.deltaY)||e.ctrlKey||e.shiftKey)return;const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?gallery.clientWidth:1);if((d>0&&gallery.scrollLeft<gallery.scrollWidth-gallery.clientWidth-1)||(d<0&&gallery.scrollLeft>0)){e.preventDefault();gallery.scrollLeft+=d;}},{passive:false});
+gallery.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();gallery.scrollLeft+=(e.key==='ArrowRight'?1:-1)*160;}});
+// Use the original files from Figma's source export, not the rendered layer exports.
+for (const img of document.querySelectorAll('img[data-asset]')) {
+  const base = img.dataset.asset;
+  const source = img.dataset.sourceFile;
+  const paths = source ? [
+    ['images','FIGMA TUTORIAL_ROOKIE_img','source',source],
+    ['images','source',source],
+    ['images',source],
+    ['images','FIGMA TUTORIAL_ROOKIE_img',source]
+  ] : img.dataset.svgOnly ? [['images',base+'.svg']] :
+    [base+'.jpg',base+'.png',base+'.jpeg',base+'.JPG',base+'.PNG',base+' 1.jpg',base+' 1.png'].flatMap(filename => [
+      ['images',filename], ['images','FIGMA TUTORIAL_ROOKIE_img','source',filename], ['images','source',filename]
+    ]);
+  let i = 0;
+  function next() {
+    if (i === paths.length) {
+      img.dataset.missing = 'true';
+      img.removeAttribute('src');
+      img.closest('.art-slot')?.classList.add('missing');
+      return;
+    }
+    img.src = paths[i++].map(encodeURIComponent).join('/');
+  }
+  img.addEventListener('error', next);
+  img.addEventListener('load', () => {
+    img.closest('.timeline-fade')?.classList.add('has-svg');
+    img.closest('.art-slot')?.classList.remove('missing');
+  });
+  next();
+}
+    // Reproduce the actual Figma interaction graph, including Variant 5.
+    const loop = document.querySelector('.artworks-loop');
+    function returnToRest() {
+      if (loop.dataset.variant === '2') loop.dataset.variant = '5';
+    }
+    loop.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') loop.dataset.variant = '2';
+    });
+    loop.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'touch') returnToRest();
+    });
+    loop.addEventListener('pointercancel', returnToRest);
+    window.addEventListener('blur', returnToRest);
+    // Native anchor navigation works with mouse, touch and keyboard.
+
+// The Artworks instance has a 300 ms dissolve on click. Use cross-document view transitions where supported; fallback to a brief fade before navigation.
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');loop.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||reduce.matches)return;e.preventDefault();stage.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>location.assign(loop.href));});
+</script></body></html>
