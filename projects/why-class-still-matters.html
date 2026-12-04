@@ -1,1 +1,117 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Why Class Still Matters — Nick Votsis</title><link rel="stylesheet" href="../style.css"></head><body class="draft-page"><main><a href="../index.html">Return home</a><h1>Why Class Still Matters</h1><p>Draft destination — this page has not been developed yet.</p></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Why Class Still Matters — Nick Votsis</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@300;400;700&display=swap');
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff}body{font-family:'Merriweather Sans',Arial,sans-serif;font-weight:300}h1,p,figure{margin:0}.project{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;--u:1px;background:#000;isolation:isolate}.metadata{position:fixed;inset:0 0 auto;height:calc(144 * var(--u));z-index:10;pointer-events:none;background:transparent;font-size:calc(18 * var(--u));font-weight:300;line-height:normal}.metadata h1,.metadata p,.metadata a{position:absolute;top:calc(50 * var(--u));font-size:inherit;line-height:inherit;white-space:nowrap;letter-spacing:.01em}.metadata h1{left:calc(50 * var(--u));font-weight:700;letter-spacing:.02em}.discipline-poster{left:calc(365 * var(--u))}.discipline-type{left:calc(574 * var(--u))}.discipline-merch{left:calc(784 * var(--u))}.gallery{position:absolute;top:0;bottom:0;left:0;right:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;overflow-anchor:none;touch-action:pan-x;outline:none}.gallery::-webkit-scrollbar{display:none}.gallery:focus-visible{outline:1px solid #444;outline-offset:-2px}.track{position:relative;width:calc(9867 * var(--u));height:calc(1024 * var(--u))}.panel{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));overflow:hidden}.panel img,.panel video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}.missing-label{display:none}.panel[data-missing] .missing-label{display:block;position:absolute;inset:50% 8% auto;transform:translateY(-50%);text-align:center;color:#777;font:14px/1.4 Arial,sans-serif;overflow-wrap:anywhere}.panel[data-missing]{background:#111}.panel[data-missing] img,.panel[data-missing] video{visibility:hidden}.loop{position:fixed;left:calc(50 * var(--u));top:auto;bottom:calc(40 * var(--u));width:calc(56 * var(--u));height:calc(56 * var(--u));border-radius:50%;z-index:20;display:grid;place-items:center;text-decoration:none;color:white;font-size:calc(16 * var(--u));font-weight:400;letter-spacing:0;background:transparent;cursor:pointer;isolation:auto}.loop::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),inset 0 1px 4px rgba(255,255,255,.18);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:none}.loop span{position:relative;mix-blend-mode:difference;pointer-events:none}.loop[data-variant="4"]::before{-webkit-backdrop-filter:blur(100px);backdrop-filter:blur(100px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 5px rgba(255,255,255,.3)}.loop[data-variant="6"]::before{transition:backdrop-filter 300ms ease-out,-webkit-backdrop-filter 300ms ease-out,box-shadow 300ms ease-out}.loop:focus-visible{outline:2px solid white;outline-offset:4px}@media(prefers-reduced-motion:reduce){.loop::before{transition:none!important}}
+.loop-canvas{display:none}
+html.chromium .loop.canvas-ready .loop-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none}
+html.chromium .loop.canvas-ready{isolation:isolate;overflow:hidden}
+html.chromium .loop.canvas-ready::before{z-index:1;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.chromium .loop.canvas-ready span{opacity:0}
+html.chromium .loop.canvas-ready[data-variant="4"]::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(max-width:760px){.metadata{padding:18px;display:flex;gap:8px 16px;flex-wrap:wrap;align-content:start;font-size:12px}.metadata h1,.metadata p,.metadata a{position:static}.metadata h1{flex-basis:100%}.gallery{top:100px}.loop{left:18px;top:auto;bottom:18px;width:56px;height:56px;font-size:16px}}
+.metadata .website-link{pointer-events:auto;color:inherit;text-decoration:none}.metadata .website-note{left:calc(784 * var(--u));top:calc(81 * var(--u));width:calc(231 * var(--u));height:calc(63 * var(--u));white-space:normal;font-size:calc(10 * var(--u));line-height:normal;letter-spacing:.06em;overflow-wrap:break-word}.panel video{pointer-events:none}.panel video[controls]{pointer-events:auto}@media(max-width:760px){.metadata .website-link,.metadata .website-note{position:static}.metadata .website-note{font-size:11px;width:100%;height:auto}.gallery{top:0}.metadata{background:#000;height:auto;padding-bottom:12px}}
+
+.intro-video{background:transparent;z-index:1;mix-blend-mode:screen}.intro-video video{object-fit:contain}
+    .metadata .website-link { display:inline-block; color:#245bff; text-decoration:none; animation:contact-colour 1800ms ease-in-out 1ms infinite alternate; }
+    @keyframes contact-colour { from { color:#245bff; } to { color:#e8dcff; } }
+    /* Paused variant is a fixed colour, not a freeze of the current animation frame.
+       Removing the animation on entry restarts at Default on exit, as in Figma. */
+    .metadata .website-link:hover, .metadata .website-link:focus-visible { animation:none; color:#92b3ff; text-decoration:none; }
+    .metadata .website-link:focus-visible { outline:2px solid #1767d1; outline-offset:3px; }
+    @media (prefers-reduced-motion:reduce) {
+      .metadata .website-link { animation:none; color:#245bff; }
+      .metadata .website-link:hover, .metadata .website-link:focus-visible { color:#245bff; text-decoration:underline; }
+    }
+
+</style><script>if (/(?:Chrome|Chromium|Edg|OPR)\//.test(navigator.userAgent) && !/(?:iPhone|iPad|iPod)/.test(navigator.userAgent)) document.documentElement.classList.add('chromium');</script></head><body><main class="project" aria-label="Why Class Still Matters"><header class="metadata"><h1>Why Class Still Matters</h1><p class="discipline-poster">Editorial Design</p><p class="discipline-type">Typesetting</p><a class="discipline-merch website-link" href="https://sssouthpawww.github.io/WHY-CLASS-STILL-MATTERS/" target="_blank" rel="noopener noreferrer">Website Design</a><p class="website-note">Click the link above to read the book online, download it or hear the audiobook.</p></header><section class="gallery" tabindex="0" aria-label="Why Class Still Matters — horizontally scrolling project gallery"><div class="track">
+<figure class="panel intro-video" data-node-id="351:6" style="--x:31;--y:63;--w:1371;--h:898"><video src="../videos/WHYCLASSSTILLMATTERSASSETS/Comp 1.mp4" aria-label="Book presentation motion" muted loop playsinline preload="metadata"></video><span class="missing-label">Missing: Comp 1.mp4</span></figure>
+<figure class="panel" data-node-id="351:31" style="--x:1099;--y:81;--w:1293;--h:862"><img src="../images/WHYCLASSSTILLMATTERSASSETS/WHYCLASSSTILLMATTERS ASSETS/bl4nco Book Mockup copy00 1.png" alt="Book cover mockup" decoding="async" draggable="false"><span class="missing-label">Missing: bl4nco Book Mockup copy00 1.png</span></figure>
+<figure class="panel" data-node-id="351:33" style="--x:3289;--y:79;--w:1295;--h:863"><img src="../images/WHYCLASSSTILLMATTERSASSETS/WHYCLASSSTILLMATTERS ASSETS/bl4nco Book Mockup copy1 1.png" alt="Book spread 1" decoding="async" draggable="false"><span class="missing-label">Missing: bl4nco Book Mockup copy1 1.png</span></figure>
+<figure class="panel" data-node-id="351:34" style="--x:6575;--y:79;--w:1293;--h:862"><img src="../images/WHYCLASSSTILLMATTERSASSETS/WHYCLASSSTILLMATTERS ASSETS/bl4nco Book Mockup copy2 1.png" alt="Book spread 2" decoding="async" draggable="false"><span class="missing-label">Missing: bl4nco Book Mockup copy2 1.png</span></figure>
+<figure class="panel" data-node-id="351:35" style="--x:4382;--y:76;--w:1293;--h:862"><img src="../images/WHYCLASSSTILLMATTERSASSETS/WHYCLASSSTILLMATTERS ASSETS/bl4nco Book Mockup copy3 1.png" alt="Book spread 3" decoding="async" draggable="false"><span class="missing-label">Missing: bl4nco Book Mockup copy3 1.png</span></figure>
+<figure class="panel" data-node-id="351:36" style="--x:2189;--y:78;--w:1294;--h:862"><img src="../images/WHYCLASSSTILLMATTERSASSETS/WHYCLASSSTILLMATTERS ASSETS/bl4nco Book Mockup copy4 1.png" alt="Book spread 4" decoding="async" draggable="false"><span class="missing-label">Missing: bl4nco Book Mockup copy4 1.png</span></figure>
+<figure class="panel" data-node-id="351:37" style="--x:5483;--y:83;--w:1295;--h:863"><img src="../images/WHYCLASSSTILLMATTERSASSETS/WHYCLASSSTILLMATTERS ASSETS/bl4nco Book Mockup copy5 1.png" alt="Book spread 5" decoding="async" draggable="false"><span class="missing-label">Missing: bl4nco Book Mockup copy5 1.png</span></figure>
+<figure class="panel" data-node-id="351:38" style="--x:7684;--y:81;--w:1294;--h:862"><img src="../images/WHYCLASSSTILLMATTERSASSETS/WHYCLASSSTILLMATTERS ASSETS/bl4nco Book Mockup copy6 1.png" alt="Book spread 6" decoding="async" draggable="false"><span class="missing-label">Missing: bl4nco Book Mockup copy6 1.png</span></figure>
+<figure class="panel" data-node-id="351:40" style="--x:8807;--y:76;--w:624;--h:877"><img src="../images/WHYCLASSSTILLMATTERSASSETS/WHYCLASSSTILLMATTERS ASSETS/bl4nco Book Mockup copy8 1.png" alt="Back cover detail" decoding="async" draggable="false"><span class="missing-label">Missing: bl4nco Book Mockup copy8 1.png</span></figure>
+<figure class="panel" data-node-id="351:5" style="--x:9412;--y:110;--w:455;--h:809"><video src="../videos/WHYCLASSSTILLMATTERSASSETS/Screen Recording 2026-01-19 at 11-33-15 PM.mp4" aria-label="Book website screen recording" muted loop playsinline preload="metadata"></video><span class="missing-label">Missing: Screen Recording 2026-01-19 at 11-33-15 PM.mp4</span></figure>
+</div></section><a class="loop" data-variant="3" href="../index.html" aria-label="Loop — return to landing page"><canvas class="loop-canvas" aria-hidden="true"></canvas><span>Loop</span></a></main><script>
+const project=document.querySelector('.project'),gallery=document.querySelector('.gallery'),loop=document.querySelector('.loop'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function size(){const h=project.clientHeight,w=project.clientWidth;const u=w<=760?Math.max(.1,h/1024):Math.min(h/1024,w/1440);project.style.setProperty('--u',`${u}px`);}
+size();new ResizeObserver(size).observe(project);window.addEventListener('resize',size);
+if ('scrollRestoration' in history) history.scrollRestoration='manual';gallery.scrollLeft=0;window.addEventListener('pageshow',()=>{gallery.scrollLeft=0;requestAnimationFrame(()=>gallery.scrollLeft=0)});
+gallery.addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;const amount=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?gallery.clientWidth:1);if(amount===0)return;e.preventDefault();gallery.scrollLeft+=amount;},{passive:false});
+gallery.addEventListener('keydown',e=>{if(e.target!==gallery)return;const step=gallery.clientWidth*.75;let dest;if(e.key==='ArrowRight')dest=gallery.scrollLeft+step;else if(e.key==='ArrowLeft')dest=gallery.scrollLeft-step;else if(e.key==='Home')dest=0;else if(e.key==='End')dest=gallery.scrollWidth-gallery.clientWidth;else return;e.preventDefault();gallery.scrollTo({left:dest,behavior:reduce.matches?'auto':'smooth'});});
+for(const img of document.querySelectorAll('.panel img')){const p=img.closest('.panel');const err=()=>p.dataset.missing='true';img.addEventListener('error',err);img.addEventListener('load',()=>delete p.dataset.missing);if(img.complete&&!img.naturalWidth)err()}
+let overLoop=false;function setLoop(){loop.dataset.variant=overLoop||loop.matches(':focus-visible')?'4':'6'}loop.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){overLoop=true;setLoop()}});loop.addEventListener('pointerleave',()=>{overLoop=false;setLoop()});loop.addEventListener('pointercancel',()=>{overLoop=false;setLoop()});loop.addEventListener('focus',setLoop);loop.addEventListener('blur',setLoop);window.addEventListener('pageshow',()=>{overLoop=false;loop.dataset.variant='3'});
+const panels=[...document.querySelectorAll('.panel')];
+const videos=[...document.querySelectorAll('video')];const visible=new Set();
+function syncVideo(v){v.controls=reduce.matches;if(visible.has(v)&&!document.hidden&&!reduce.matches)v.play().catch(()=>{v.controls=true});else v.pause()}
+const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&e.intersectionRatio>.15)visible.add(e.target);else visible.delete(e.target);syncVideo(e.target)}},{root:gallery,threshold:[0,.15,.5]});
+for(const v of videos){v.muted=true;v.addEventListener('error',()=>v.closest('.panel').dataset.missing='true');v.addEventListener('loadeddata',()=>delete v.closest('.panel').dataset.missing);if(v.error)v.closest('.panel').dataset.missing='true';observer.observe(v)}
+document.addEventListener('visibilitychange',()=>videos.forEach(syncVideo));reduce.addEventListener('change',()=>videos.forEach(syncVideo));
+// Chromium-only optical rendering. Sample the currently displayed media, including
+// object-fit crops, scroll offset, overlapping panels and live video frames.
+if(document.documentElement.classList.contains('chromium')){
+ const output=loop.querySelector('.loop-canvas'),out=output.getContext('2d');
+ const sample=document.createElement('canvas'),sc=sample.getContext('2d',{alpha:false});
+ const filtered=document.createElement('canvas'),fc=filtered.getContext('2d',{alpha:false});
+ const media=panels.map(p=>p.querySelector('img,video')).sort((a,b)=>Number(a.closest('.panel').classList.contains('intro-video'))-Number(b.closest('.panel').classList.contains('intro-video')));
+ let pending=0,blur=0,releaseAt=0,releaseFrom=0,previous='3';
+ const resize=(c,w,h)=>{if(c.width!==w)c.width=w;if(c.height!==h)c.height=h};
+ // Solve the CSS ease-out cubic-bezier(0,0,.58,1) at a given time.
+ function easeOut(t){let lo=0,hi=1;for(let i=0;i<15;i++){const x=(lo+hi)/2;const u=1-x;const bx=3*u*x*x*.58+x*x*x;if(bx<t)lo=x;else hi=x}const x=(lo+hi)/2;return 3*(1-x)*x*x+x*x*x;}
+ function invalidate(){if(!pending)pending=requestAnimationFrame(render)}
+ function render(now){pending=0;const state=loop.dataset.variant;
+  if(state!==previous){if(state==='4'){blur=100;releaseAt=0}else if(state==='6'){releaseFrom=blur;releaseAt=now}else{blur=0;releaseAt=0}previous=state;}
+  if(reduce.matches){blur=state==='4'?100:0;releaseAt=0}
+  else if(releaseAt){const t=Math.min(1,(now-releaseAt)/300);blur=releaseFrom*(1-easeOut(t));if(t>=1){blur=0;releaseAt=0}}
+  const b=loop.getBoundingClientRect(),g=gallery.getBoundingClientRect(),pr=project.getBoundingClientRect();if(!b.width||!b.height)return;
+  const dpr=Math.min(devicePixelRatio||1,3),scale=blur>.01?Math.min(dpr,1):dpr;
+  // The hover sample extends three Gaussian radii beyond the button to avoid clipping blur at its edge.
+  const pad=Math.ceil(3*blur*scale),bw=Math.ceil(b.width*scale),bh=Math.ceil(b.height*scale),sw=bw+pad*2,sh=bh+pad*2;
+  const sx=b.left-pad/scale,sy=b.top-pad/scale;
+  resize(sample,sw,sh);sc.setTransform(1,0,0,1,0,0);sc.fillStyle='#000';sc.fillRect(0,0,sw,sh);
+  sc.setTransform(scale,0,0,scale,-sx*scale,-sy*scale);let moving=false;
+  for(const m of media){const r=m.getBoundingClientRect(),p=m.closest('.panel');const iw=m.tagName==='VIDEO'?m.videoWidth:m.naturalWidth,ih=m.tagName==='VIDEO'?m.videoHeight:m.naturalHeight;
+   if(!iw||!ih||p.hasAttribute('data-missing')||(m.tagName==='VIDEO'&&m.readyState<2))continue;
+   const x=Math.max(r.left,g.left,sx),y=Math.max(r.top,g.top,sy),right=Math.min(r.right,g.right,sx+sw/scale),bottom=Math.min(r.bottom,g.bottom,sy+sh/scale);
+   if(right<=x||bottom<=y)continue;
+   const contain=true;
+   sc.globalCompositeOperation=p.classList.contains('intro-video')?'screen':'source-over';
+   const fit=contain?Math.min(r.width/iw,r.height/ih):Math.max(r.width/iw,r.height/ih);
+   const dx=r.left+(r.width-iw*fit)/2,dy=r.top+(r.height-ih*fit)/2;
+   const cx=Math.max(x,dx),cy=Math.max(y,dy),cr=Math.min(right,dx+iw*fit),cb=Math.min(bottom,dy+ih*fit);
+   if(cr>cx&&cb>cy){try{sc.drawImage(m,(cx-dx)/fit,(cy-dy)/fit,(cr-cx)/fit,(cb-cy)/fit,cx,cy,cr-cx,cb-cy)}catch(e){continue}}
+   if(m.tagName==='VIDEO'&&!m.paused&&!m.ended)moving=true;
+  }
+  sc.globalCompositeOperation='source-over';
+  // Reflect viewport edges for a padded backdrop sample instead of adding a dark halo.
+  sc.setTransform(1,0,0,1,0,0);
+  const L=Math.max(0,Math.round((pr.left-sx)*scale)),T=Math.max(0,Math.round((pr.top-sy)*scale));
+  const R=Math.min(sw,Math.round((pr.right-sx)*scale)),B=Math.min(sh,Math.round((pr.bottom-sy)*scale));
+  if(L>0&&R-L>=L){sc.save();sc.translate(2*L,0);sc.scale(-1,1);sc.drawImage(sample,L,0,L,sh,L,0,L,sh);sc.restore()}
+  const rp=sw-R;if(rp>0&&R-L>=rp){sc.save();sc.translate(2*R,0);sc.scale(-1,1);sc.drawImage(sample,R-rp,0,rp,sh,R-rp,0,rp,sh);sc.restore()}
+  if(T>0&&B-T>=T){sc.save();sc.translate(0,2*T);sc.scale(1,-1);sc.drawImage(sample,0,T,sw,T,0,T,sw,T);sc.restore()}
+  const bp=sh-B;if(bp>0&&B-T>=bp){sc.save();sc.translate(0,2*B);sc.scale(1,-1);sc.drawImage(sample,0,B-bp,sw,bp,0,B-bp,sw,bp);sc.restore()}
+  let source=sample;if(blur>.01){resize(filtered,sw,sh);fc.setTransform(1,0,0,1,0,0);fc.filter='none';fc.fillStyle='#000';fc.fillRect(0,0,sw,sh);fc.filter=`blur(${blur*scale}px)`;fc.drawImage(sample,0,0);fc.filter='none';source=filtered}
+  const ow=Math.max(1,Math.round(b.width*dpr)),oh=Math.max(1,Math.round(b.height*dpr));resize(output,ow,oh);
+  out.setTransform(1,0,0,1,0,0);out.globalCompositeOperation='source-over';out.clearRect(0,0,ow,oh);out.drawImage(source,pad,pad,b.width*scale,b.height*scale,0,0,ow,oh);
+  
+  // V05 Safari uses a white Difference label in all three states; emulate that
+  // exact approved behavior rather than adding an opaque hover fill.
+  const s=getComputedStyle(loop.querySelector('span'));out.setTransform(ow/b.width,0,0,oh/b.height,0,0);out.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;out.textAlign='center';out.textBaseline='alphabetic';
+  const tm=out.measureText('Loop'),ascent=tm.fontBoundingBoxAscent||parseFloat(s.fontSize)*.8,descent=tm.fontBoundingBoxDescent||parseFloat(s.fontSize)*.2;
+  out.globalCompositeOperation='difference';out.fillStyle='#fff';out.fillText('Loop',b.width/2,b.height/2+(ascent-descent)/2);out.globalCompositeOperation='source-over';
+  loop.classList.add('canvas-ready');if(releaseAt||moving)invalidate();
+ }
+ if(out&&sc&&fc){new MutationObserver(invalidate).observe(loop,{attributes:true,attributeFilter:['data-variant']});gallery.addEventListener('scroll',invalidate,{passive:true});new ResizeObserver(invalidate).observe(project);window.addEventListener('resize',invalidate);window.addEventListener('pageshow',invalidate);reduce.addEventListener('change',invalidate);document.fonts?.ready.then(invalidate);for(const m of media){for(const evt of ['load','loadeddata','play','pause','seeked','error'])m.addEventListener(evt,invalidate)}invalidate()}
+}
+
+
+// Finder truncates the long export names; resolve likely folder/space variants on HTTP.
+const candidates = url => [...new Set([url,url.replace(/\u202f/g,' '),url.replace(/\u202f/g,''),url.replace('WHYCLASSSTILLMATTERS ASSETS/','WHYCLASSSTILL MATTERS ASSETS/'),url.replace('WHYCLASSSTILLMATTERS ASSETS/','WHY CLASS STILL MATTERS ASSETS/'),url.replace('WHYCLASSSTILLMATTERS ASSETS/','')])];
+async function resolveMedia(el){const original=el.getAttribute('src');if(location.protocol==='file:')return {url:original,status:null};let status=404;for(const url of candidates(original)){try{const r=await fetch(url,{method:'HEAD',cache:'no-store'});status=r.status;if(r.ok){if(url!==original)el.setAttribute('src',url);return {url,status};}}catch(e){status=null;}}return {url:original,status};}
+const mediaChecks=[...document.querySelectorAll('.panel img,.panel video')].map(el=>({el,result:resolveMedia(el)}));
+if(new URLSearchParams(location.search).has('check')){const d=document.createElement('section');d.style.cssText='position:fixed;inset:12px;z-index:100;background:#171717;color:white;padding:24px;overflow:auto;font:15px/1.6 system-ui';const h=document.createElement('h2');h.textContent='Why Class Still Matters V08 — 10 media paths';d.append(h);const back=document.createElement('a');back.href='why-class-still-matters.html';back.textContent='Back to gallery';back.style.color='#a9c6ff';d.append(back);const list=document.createElement('ol');d.append(list);document.body.append(d);for(const {el,result} of mediaChecks){const li=document.createElement('li');li.textContent=el.getAttribute('src')+' — checking…';list.append(li);result.then(({url,status})=>{li.textContent=url+' — '+(status===null?'request unavailable':'HTTP '+status);li.style.color=status>=200&&status<300?'#a6e0ae':'#ffafaf'});}}
+</script></body></html>
